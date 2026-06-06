@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Productos</title>
+
+    <link rel="stylesheet" href="styles.css"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-blur bg1"></div>
+    <div class="background-blur bg2"></div>
+
+    <div class="container">
+
+
+        <header class="header">
+            <div>
+                <h1>Registro de productos</h1>
+                <p>Información de productos</p>
+            </div>
+
+            <button class="btn-primary" id="btnNuevo">
+                + Nuevo Producto
+            </button>
+        </header>
+        <section class="stats">
+            <div class="card-stat">
+                <span>Total Productos</span>
+                <h2 id="totalProductos">0</h2>
+            </div>
+
+            <div class="card-stat">
+                <span>Productos Activos</span>
+                <h2 id="productosActivos">0</h2>
+            </div>
+
+            <div class="card-stat">
+                <span>Stock Total</span>
+                <h2 id="stockTotal">0</h2>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar producto..."
+            />
+        </section>
+
+        <section class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaProductos">
+                </tbody>
+            </table>
+
+        </section>
+    </div>
+
+    <div class="modal hidden" id="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Producto</h2>
+
+                <button class="close-btn" id="closeModal">
+                    ✕
+                </button>
+            </div>
+
+            <form id="productoForm">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Código</label>
+                        <input type="text" id="codigo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Descripción</label>
+                        <textarea id="descripcion"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Precio</label>
+                        <input type="number" id="precio" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="cantidad" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Estado</label>
+
+                        <select id="estado">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">
+                        Guardar Producto
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
